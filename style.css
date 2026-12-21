@@ -72,6 +72,11 @@ video, img {
     border-radius: 8px;
 }
 
+/* Effet miroir pour l'aperçu de la caméra avant */
+.miroir {
+    transform: scaleX(-1);
+}
+
 /* Paysage : formulaire à gauche, liste à droite */
 @media (orientation: landscape) and (min-width: 600px) {
     main {

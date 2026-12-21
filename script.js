@@ -28,6 +28,7 @@ async function demarrerCamera() {
         });
 
         video.srcObject = flux;
+        video.classList.toggle('miroir', change === 'user');
         video.hidden = false;
         btnPhoto.hidden = false;
         btnChanger.hidden = false;
