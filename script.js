@@ -15,6 +15,7 @@ let photo = null;
 // async : permet d'utiliser await pour attendre la réponse de l'utilisateur
 async function demarrerCamera() {
     try {
+        alert('Clic détecté');
         // await: met en pause tant que le Promesse de getUserMedia n'est pas terminé
         // navigator: donne accès aux informations et fonctionnalités liées au navigateur
         // mediaDevices: regroupe tout ce qui concerne le matériel audio et vidéo connecté à l'appareil
