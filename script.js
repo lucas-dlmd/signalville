@@ -8,7 +8,7 @@ const apercu = document.getElementById('apercu');
 const btnCamera = document.getElementById('btn-camera');
 const btnPhoto = document.getElementById('btn-photo');
 
-const btnChanger = document.getElementById('btn-canger');
+const btnChanger = document.getElementById('btn-changer');
 
 let flux = null;
 let photo = null;
@@ -39,11 +39,12 @@ async function demarrerCamera() {
 
 async function changerCamera() {
     arreterCamera();
-    if(change === 'environment'){
+    if (change === 'environment') {
         change = 'user';
     } else {
         change = 'environment';
     }
+    await demarrerCamera();
 }
 
 function arreterCamera() {
