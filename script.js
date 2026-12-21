@@ -11,7 +11,7 @@ function ajouterALaListe(event) {
     detail.textContent = event.detail;
 
     if(event.position){
-        detail.textContent += ` (📍 ${s.position.latitude.toFixed(5)}, ${s.position.longitude.toFixed(5)})`;
+        detail.textContent += ` (📍 ${event.position.latitude.toFixed(5)}, ${event.position.longitude.toFixed(5)})`;
     }
 
     li.append(titre, detail); // rajoute un élément, du texte ou des données à la suite d’un contenu existant, sans écraser ce qui s’y trouve déjà
