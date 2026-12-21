@@ -28,6 +28,18 @@
             </select>
             <label for="description">Description</label>
             <textarea name="description" id="description"></textarea>
+            <label>Photo</label>
+            <!-- 
+            - autoplay : lance la lecture dès que le média est prêt, sans attendre de clic.
+            - playsinline : lit la vidéo directement dans la mise en page (en incise) au lieu de forcer le plein écran.
+            - muted : coupe le son par défaut.
+            - hidden : masque l'élément dans le rendu de la page. 
+            -->
+            <video id="video" autoplay playsinline muted hidden></video>
+            <canvas id="canvas" hidden></canvas>
+            <img id="apercu" alt="Aperçu de la photo" hidden>
+            <button type="button" id="btn-camera">Activer la caméra</button>
+            <button type="button" id="btn-photo" hidden>Prendre la photo</button>
             <button type="submit">Signaler</button>
         </form>
 
