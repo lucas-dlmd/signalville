@@ -8,8 +8,11 @@ const apercu = document.getElementById('apercu');
 const btnCamera = document.getElementById('btn-camera');
 const btnPhoto = document.getElementById('btn-photo');
 
+const btnChanger = document.getElementById('btn-canger');
+
 let flux = null;
 let photo = null;
+let change = 'environment';
 
 // Démarre la caméra (appelée au clic sur "Activer la caméra")
 // async : permet d'utiliser await pour attendre la réponse de l'utilisateur
@@ -20,16 +23,26 @@ async function demarrerCamera() {
         // mediaDevices: regroupe tout ce qui concerne le matériel audio et vidéo connecté à l'appareil
         // getUserMedia: déclenche la demande d'accès à la caméra et/ou au micro selon les options ({ video: true, audio: true })
         flux = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: 'environment' }, // caméra arrière
+            video: { facingMode: change }, // sens caméra selon variable change
             audio: false
         });
 
         video.srcObject = flux;
         video.hidden = false;
         btnPhoto.hidden = false;
+        btnChanger.hidden = false;
         btnCamera.textContent = 'Désactiver la caméra';
     } catch (erreur) {
         alert('Caméra indisponible : ' + erreur.message);
+    }
+}
+
+async function changerCamera() {
+    arreterCamera();
+    if(change === 'environment'){
+        change = 'user';
+    } else {
+        change = 'environment';
     }
 }
 
@@ -41,6 +54,7 @@ function arreterCamera() {
     }
     video.hidden = true;
     btnPhoto.hidden = true;
+    btnChanger.hidden = true;
     btnCamera.textContent = 'Activer la caméra';
 }
 
@@ -61,6 +75,8 @@ btnCamera.addEventListener('click', () => {
         demarrerCamera(); // la caméra est éteinte → on l'allume
     }
 });
+btnPhoto.addEventListener('click', prendrePhoto);
+btnChanger.addEventListener('click', changerCamera);
 
 function ajouterALaListe(event) {
     const li = document.createElement('li');
