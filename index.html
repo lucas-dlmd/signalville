@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script defer src="script.js"></script>
+    <title>Signal Ville</title>
+</head>
+
+<body>
+    <header>
+        <h1>SignalVille</h1>
+    </header>
+
+    <main>
+        <form id="form">
+            <label for="titre">Titre</label>
+            <input type="text" id="titre" name="titre">
+            <label for="categorie">Catégorie</label>
+            <select id="categorie">
+                <option>Lampadaire cassé</option>
+                <option>Déchets</option>
+                <option>Nid-de-poule</option>
+                <option>Autre</option>
+            </select>
+            <label for="description">Description</label>
+            <textarea name="description" id="description"></textarea>
+            <button type="submit">Signaler</button>
+        </form>
+
+        <section>
+            <h2>Signalement</h2>
+            <p id="vide">Aucun signalement pour le moment</p>
+            <ul id="liste"></ul>
+        </section>
+    </main>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js');
+            });
+        }
+    </script>
+</body>
+
+</html>
