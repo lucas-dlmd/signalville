@@ -1,4 +1,4 @@
-const CACHE = 'signalville-v11';
+const CACHE = 'signalville-v12';
 const FICHIERS = ['./', './index.html', './style.css', './script.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {
