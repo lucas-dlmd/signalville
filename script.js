@@ -15,7 +15,6 @@ let photo = null;
 // async : permet d'utiliser await pour attendre la réponse de l'utilisateur
 async function demarrerCamera() {
     try {
-        alert('Clic détecté');
         // await: met en pause tant que le Promesse de getUserMedia n'est pas terminé
         // navigator: donne accès aux informations et fonctionnalités liées au navigateur
         // mediaDevices: regroupe tout ce qui concerne le matériel audio et vidéo connecté à l'appareil
@@ -28,6 +27,7 @@ async function demarrerCamera() {
         video.srcObject = flux;
         video.hidden = false;
         btnPhoto.hidden = false;
+        btnCamera.textContent = 'Désactiver la caméra';
     } catch (erreur) {
         alert('Caméra indisponible : ' + erreur.message);
     }
@@ -41,6 +41,7 @@ function arreterCamera() {
     }
     video.hidden = true;
     btnPhoto.hidden = true;
+    btnCamera.textContent = 'Activer la caméra';
 }
 
 function prendrePhoto() {
@@ -53,8 +54,13 @@ function prendrePhoto() {
     arreterCamera();
 }
 
-btnCamera.addEventListener('click', demarrerCamera);
-btnPhoto.addEventListener('click', prendrePhoto);
+btnCamera.addEventListener('click', () => {
+    if (flux) {
+        arreterCamera(); // la caméra tourne → on l'éteint
+    } else {
+        demarrerCamera(); // la caméra est éteinte → on l'allume
+    }
+});
 
 function ajouterALaListe(event) {
     const li = document.createElement('li');
